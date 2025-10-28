@@ -1,0 +1,214 @@
+---
+title: "Dynasty Insanity Preseason Almanac" 
+author: "by Andy Reid's Briskett"
+output:
+  pdf_document:
+    toc: TRUE
+    toc_depth: 4
+    fig_width: 4
+    fig_height: 6
+    fig_caption: true
+    keep_tex: true
+    includes:
+      in_header: columns.tex
+  html_document:
+    df_print: paged
+    toc: TRUE
+    toc_depth: 4
+    css: columns.css
+  header-includes:
+  - \usepackage{subcaption}
+  beamer_presentation: 
+    keep_tex: true
+    includes:
+      in_header: columns.tex
+  papersize: a4
+geometry: margin=0.5in
+params:
+  portfolio_name: Sleeper
+  show_code: no
+date: "`r Sys.Date()`"
+---
+
+```{r}
+
+library(rmarkdown)
+library(gt)
+library(tidyquant)
+library(timetk)
+library(tidyverse)
+library(readxl)
+library(flextable)
+library(janitor)
+library(kableExtra)
+
+```
+
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+    echo    = as.logical(params$show_code),
+    message = FALSE,
+    warning = FALSE
+)
+```
+
+\newpage
+
+![Forward by Andy 'The Chef' Reid](img/andy.png){width=50%}
+
+This is America, gentlemen, you play to win. If it is ping-pong or a hot dog eating contest, you play to win. That is how you go about this business we call Dynasty Fantasy Football. It is all about getting that sweet, sweet taste of victory.
+
+Maybe you won last year. Maybe you didn't deserve to, either. Doesn't matter to me. If you like chocolate cake and you eat a piece, and then you have one dangling in front of your face, you're going to want to eat that too. And hungry dogs run faster. 
+
+This isn't gonna be easy but its gonna be worth it. Building a dynasty team, cultivating these players, it's a lot like a great burger. It's hard, I mean, you have to execute that thing just the right way. You have to get it to where it's perfect and juicy when you cut it open but not raw. Then add a nice slice of a Vidalia onion, some mayo, ketchup, a little squirt of mustard - but not too much - pickles, lettuce and tomato and baby I'm ready to roll. 
+
+To put all that together and make it perfect, there's some time involved. That's where the real work comes in. You practice, you get it right, you perfect your craft and then when you finally bite into it, hoo boy, that's ecstasy right there. So, that's why we play. In my book, there isn't a real man alive who doesn't love a good hamburger and a clean hit of ecstasy. Call me old fashioned.
+
+There's a lot of ways to win this league. In some ways you want to keep the roster young. And at the same time you need those veterans who make you feel older. That's a delicate blend, not unlike sweet and sour pork. 
+
+So go attack this thing, boys. Attack it like I went after a few Chile Rellenos the other night. Because if you get that trophy, it's a special feeling, man. It means it all paid off. It'll mean something to you forever. When you sit back and look at that dick-shaped hunk of metal with your name on it, it brings a smile to your face. It's like a Snickers in the freezer, right? It's treasured.
+
+\newpage
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+enim ad minim veniam, quis nostrud exercitation ullamco laboris
+nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
+in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+nulla pariatur. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+enim ad minim veniam, quis nostrud exercitation ullamco laboris
+nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
+in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+nulla pariatur. 
+
+
+Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+enim ad minim veniam, quis nostrud exercitation ullamco laboris
+nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor
+in reprehenderit in voluptate velit esse cillum dolore eu fugiat
+nulla pariatur. 
+
+\newpage
+## The Franchises
+
+It's almost Week 1 and these are the final rosters each Franchise has selected, by choice or not, to take the field. 
+
+Anyone of you can build plausible-sounding, 'fact-based' narratives that attempt to explain why your roster is taking home the trophy. Only time will tell. 
+
+Hopefully, 2025 doesn't require a tragic, near-death on live TV to determine its outcome. In a perfect world, it won't end with a tainted, asterisk-bound title. I think that's something we can all agree on - unlike saying, "Congrats, Tommy Tsao!"
+
+With that - on to 2025 and previewing each franchise's 2025 roster, strengths, weaknesses, historical results and rivals. A Dynasty version of Why Your Team Sucks but, unlike Deadspin's review of the NFL, most of your guy's rosters are genuine, Oakland-level dogshit. 
+
+_To preview each team, the following information is aggregated:_
+
+1. 2025 Pre-Draft Roster (Including Various Rankings)
+
+2. 2024 Final Roster (Ranked by Fantasy Points Scored in Line-Up)
+
+3. 2024 Final Schedule Win/Loss 
+
+4. Career Head to Head Records vs League Opponents (All-Time)
+
+
+_Notes on Methodology:_
+
+1. Ranking, Tier, and ECR Sourced via **FantasyPros**
+
+2. Position Rank and Career Value Sourced via **DynastyProcess.com**
+
+3. Lifetime Value Sourced via **PlayerProfiler** 
+
+4. Bench Players Limited to **Top 10 by FantasyPros Ranking** 
+
+\newpage
+### Alanasty
+<p style="text-align: center;">**2025 Proj. & 2024 Final Rosters**</p>
+```{r, echo=FALSE,out.width="70%",out.height="70%",fig.show='hold',fig.align='center', fig.cap="The Ballers"}
+knitr::include_graphics(c("output/2025/dynasty_roster_Alanasty.png","output/2024/dynasty_roster_Alanasty.png"))
+```
+\newpage
+<p style="text-align: center;">**2024 Schedule & Career Head to Head**</p>
+```{r, echo=FALSE,out.width="48%",out.height="48%",fig.show='hold',fig.align='center', fig.cap="The Outcomes"}
+knitr::include_graphics(c("output/headtohead/JP_head_to_head.png","output/py_schedule/season_results_JP.png"))
+```
+\newpage
+### The Iron Banki
+<p style="text-align: center;">**2025 Proj. & 2024 Final Rosters**</p>
+```{r, echo=FALSE,out.width="70%",out.height="70%",fig.show='hold',fig.align='center', fig.cap="The Ballers"}
+knitr::include_graphics(c("output/2025/dynasty_roster_Naaderbanki.png","output/2024/dynasty_roster_Naaderbanki.png"))
+```
+\newpage
+<p style="text-align: center;">**2024 Schedule & Career Head to Head**</p>
+```{r, echo=FALSE,out.width="48%",out.height="48%",fig.show='hold',fig.align='center', fig.cap="The Outcomes"}
+knitr::include_graphics(c("output/headtohead/Naad_head_to_head.png","output/py_schedule/season_results_Naad.png"))
+```
+\newpage
+### Montel's A$$men
+<p style="text-align: center;">**2025 Proj. & 2024 Final Rosters**</p>
+```{r, echo=FALSE,out.width="70%",out.height="70%",fig.show='hold',fig.align='center', fig.cap="The Ballers"}
+knitr::include_graphics(c("output/2025/dynasty_roster_Asmontalvo.png","output/2024/dynasty_roster_Asmontalvo.png"))
+```
+\newpage
+<p style="text-align: center;">**2024 Schedule & Career Head to Head**</p>
+```{r, echo=FALSE,out.width="48%",out.height="48%",fig.show='hold',fig.align='center', fig.cap="The Outcomes"}
+knitr::include_graphics(c("output/headtohead/Montel_head_to_head.png","output/py_schedule/season_results_Montel.png"))
+```
+\newpage
+### Dick Chubb
+<p style="text-align: center;">**2025 Proj. & 2024 Final Rosters**</p>
+```{r, echo=FALSE,out.width="70%",out.height="70%",fig.show='hold',fig.align='center', fig.cap="The Ballers"}
+knitr::include_graphics(c("output/2025/dynasty_roster_Nhosta.png","output/2024/dynasty_roster_Nhosta.png"))
+```
+\newpage
+<p style="text-align: center;">**2024 Schedule & Career Head to Head**</p>
+```{r, echo=FALSE,out.width="48%",out.height="48%",fig.show='hold',fig.align='center', fig.cap="The Outcomes"}
+knitr::include_graphics(c("output/headtohead/Hosta_head_to_head.png","output/py_schedule/season_results_Hosta.png"))
+```
+\newpage
+### Andy Reid's Briskett
+<p style="text-align: center;">**2025 Proj. & 2024 Final Rosters**</p>
+```{r, echo=FALSE,out.width="70%",out.height="70%",fig.show='hold',fig.align='center', fig.cap="The Ballers"}
+knitr::include_graphics(c("output/2025/dynasty_roster_Bellist.png","output/2024/dynasty_roster_Bellist.png"))
+```
+\newpage
+<p style="text-align: center;">**2024 Schedule & Career Head to Head**</p>
+```{r, echo=FALSE,out.width="48%",out.height="48%",fig.show='hold',fig.align='center', fig.cap="The Outcomes"}
+knitr::include_graphics(c("output/headtohead/Tom_head_to_head.png","output/py_schedule/season_results_Tom.png"))
+```
+\newpage
+### Zac GOFFrey
+<p style="text-align: center;">**2025 Proj. & 2024 Final Rosters**</p>
+```{r, echo=FALSE,out.width="70%",out.height="70%",fig.show='hold',fig.align='center', fig.cap="The Ballers"}
+knitr::include_graphics(c("output/2025/dynasty_roster_Zacgeoffray.png","output/2024/dynasty_roster_Zacgeoffray.png"))
+```
+\newpage
+<p style="text-align: center;">**2024 Schedule & Career Head to Head**</p>
+```{r, echo=FALSE,out.width="48%",out.height="48%",fig.show='hold',fig.align='center', fig.cap="The Outcomes"}
+knitr::include_graphics(c("output/headtohead/Zac_head_to_head.png","output/py_schedule/season_results_Zac.png"))
+```
+\newpage
+### Tommy Tsao
+<p style="text-align: center;">**2025 Proj. & 2024 Final Rosters**</p>
+```{r, echo=FALSE,out.width="70%",out.height="70%",fig.show='hold',fig.align='center', fig.cap="The Ballers"}
+knitr::include_graphics(c("output/2025/dynasty_roster_Ttsao.png","output/2024/dynasty_roster_Ttsao.png"))
+```
+\newpage
+<p style="text-align: center;">**2024 Schedule & Career Head to Head**</p>
+```{r, echo=FALSE,out.width="48%",out.height="48%",fig.show='hold',fig.align='center', fig.cap="The Outcomes"}
+knitr::include_graphics(c("output/headtohead/Tommy_head_to_head.png","output/py_schedule/season_results_Tommy.png"))
+```
+\newpage
+### pbpablo
+<p style="text-align: center;">**2025 Proj. & 2024 Final Rosters**</p>
+```{r, echo=FALSE,out.width="70%",out.height="70%",fig.show='hold',fig.align='center', fig.cap="The Ballers"}
+knitr::include_graphics(c("output/2025/dynasty_roster_Pdpablo.png","output/2024/dynasty_roster_Pdpablo.png"))
+```
+\newpage
+<p style="text-align: center;">**2024 Schedule & Career Head to Head**</p>
+```{r, echo=FALSE,out.width="48%",out.height="48%",fig.show='hold',fig.align='center', fig.cap="The Outcomes"}
+knitr::include_graphics(c("output/headtohead/Patrick_head_to_head.png","output/py_schedule/season_results_Patrick.png"))
+```
+\newpage
